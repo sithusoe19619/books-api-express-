@@ -23,4 +23,38 @@ app.get("/", (req, res) => res.send("Books API is running"))
 
 app.listen(PORT, () => console.log(`Server running on port ${PORT}`))
 
-app.get("/api/books", (req, res) => res.json(books))
+app.get("/api/books", (req, res) => res.json(books));
+
+app.get("/api/books/:id", (req, res) => {
+    const id = Number(req.params.id)
+
+    const book = books.find((book) => {
+        return book.id === id
+    })
+
+    if (book) {
+        res.json(book)
+    }
+    else {
+        res.status(404).json({error: "Book not found"})
+    }
+})
+
+app.post("/api/books", (req,res) => {
+    const title = req.body.title
+    const author = req.body.author
+    const genre = req.body.genre
+
+    const newBook = { 
+        id: nextId,
+        title: title, 
+        author: author, 
+        genre: genre, 
+    }
+
+    nextId = nextId + 1
+
+    books.push(newBook)
+
+    res.status(201).json(newBook)
+})
